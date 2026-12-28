@@ -11,4 +11,4 @@ A free, unofficial community firmware by Klangwelt Audio: looper, delay and reve
 
 Experimental, no warranty, use at your own risk. Tested on one GP-5 so far. Made with help from AI. Not made, supported or approved by Valeton, M-VAVE, Line 6 or OpenGP5.
 
-This is a hobby project. Thank you to the GP-5 community, and to Frost and Stratum Audio, whose own GP-5 software gave me ideas. Have fun and keep rocking!
+This is a hobby project. Thank you to the GP-5 community, and to [Frost](https://freelender.github.io/frost-gp5/) and [Stratum Audio](https://stratumaudio.github.io/), whose own GP-5 software gave me ideas. Have fun and keep rocking!
