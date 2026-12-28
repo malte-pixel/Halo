@@ -1,37 +1,3 @@
-PASS: codec, transport, one-shot, quarter/half/double speed, reverse, overdub, undo, clear, quality lock, capacity, sample processing
-PASS: fixed CC mapping, gestures, both clear holds, bank menus, presets, time/subdivision, motion, bank cycle, effects, tuner, settings, chord guard, display.
-PASS: DSP direct mix, clipping, six delay types, trails/cut, stereo reverb+shimmer, freeze, glitch/stutter, repeat stress test. Audio arrays: 108236 bytes.
-Quality 0: 4934 ms at normal speed (217600 stored samples).
-Quality 1: 9868 ms at normal speed (217600 stored samples).
-Quality 2: 19736 ms at normal speed (217600 stored samples).
-Quality 3: 9868 ms at normal speed (217600 stored samples).
-Quality 4: 4934 ms at normal speed (217600 stored samples).
-PASS: loop engine storage 232616 bytes; all 5 full-length captures.
-ADPCM sine SNR (44.1k, codec alone): 440 Hz 46.1 dB; 3 kHz 27.9 dB.
-HI codec SNR 220 Hz: 205.5 dB.
-HI codec SNR 1000 Hz: 65.2 dB.
-HI codec SNR 3000 Hz: 48.2 dB.
-PASS: no codec degradation on silent overdub at 100% feedback; exact multi-block undo after three overdub passes.
-PASS: complete tape stop and dive, loop tape preserved exactly.
-Action after press (100 ms tap):
-  foot   start recording    1 ms
-  foot   close take         2 ms
-  foot   end overdub        1 ms
-  MIDI A start recording    2 ms
-  MIDI B close and play     1 ms
-  MIDI B stop               2 ms
-  MIDI B play               1 ms
-Overdub lands late by (ms):
-  44K normal  0.00  reverse -0.00  half  0.00  double  0.01
-  22K normal -0.02  reverse -0.02  half -0.02  double -0.01
-  11K normal  0.02  reverse  0.02  half  0.03  double  0.05
-Take join 44K:  0.00 ms
-Take join 22K: -0.02 ms
-Take join 11K:  0.02 ms
-PASS: instant press actions, overdub alignment, gapless take join.
-Click score (1 = none): loop point 1.1, stop 0.6, clear 0.9, level step 0.5, overdub edges 1.1
-PASS: click-free loop point, transport and overdub edges.
-
 Direct sound
   ok   effects off: output equals the guitar              0.00
 Record and loop
@@ -98,7 +64,7 @@ Pre-delay
 Freeze
   ok   freeze holds its level for 6 s (dB)                0.71
   ok   freeze without dropouts (dB swing)                 4.19
-  ok   A again releases it                                0.00
+  ok   B again releases it                                0.00
   ok   stack: two layers                                728.46
   ok   third press releases both                          0.00
 Glitch and stutter
@@ -156,6 +122,13 @@ Everything together
   ok   all off: it falls silent                           2.91
 PASS: all 25 guitar scenarios.
 
+HALO 0.10.1: host tests, 25 guitar scenarios, official simulator with --check and 24 random-input runs of about a minute passed.
+Full target build of 0.10.1: passed, no warnings. GP5_LARGE 119908 of 124928 bytes, DSP stack 1240 of 4096,
+control-processor stack 2280 of 4096. DSP emulator and simulator passed.
+On one GP-5 (28 December 2026): 0.10.1 runs, half speed and reverse work from a Chocolate Plus.
+OPEN: tuner on the pedal, footswitch as mode switch on the pedal, DSP load, other pedals, long sessions.
+
+Earlier report:
 HALO 0.9.0. Host C, UBSan; DSP: 80 random setting sequences with address and undefined-behaviour checks; official
 OpenGP5 simulator with --check (SDK commit 138df79). Control half compiles with the Andes compiler without warnings.
 Work per audio block, all effects on (x86 instructions, rough guide): 0.7.0 54,959, 0.9.0 60,246.

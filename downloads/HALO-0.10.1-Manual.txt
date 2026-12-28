@@ -1,8 +1,8 @@
-# HALO 0.9.0 — by Klangwelt Audio
+# HALO 0.10.1 — by Klangwelt Audio
 
 **Independent, unofficial AI-assisted / vibe-coded community experiment.** HALO was developed with AI assistance, guided by a guitarist's design ideas. It is not official GP-5 firmware and has no affiliation, endorsement, sponsorship or support from Valeton, the GP-5 product team, M-VAVE or OpenGP5. The OpenGP5 platform provides the development environment. Product names are used only to identify compatible hardware and platforms. Experimental software, no warranty; use at your own risk. Brand availability has not been checked.
 
-**Development status:** experimental. 0.9.0 passed the full target build, the DSP emulator, 25 simulated-guitar scenarios and the simulator. It was flashed to one GP-5, where it runs, and it connects to a Chocolate Plus over Bluetooth (28 December 2026). DSP load was measured with 0.7.0 only: 47 % with Shimmer reverb and Tape delay. Other pedals and long sessions are not tested yet.
+**Development status:** experimental. 0.10.1 passed the full target build, the DSP emulator, 25 simulated-guitar scenarios and the simulator. It was flashed to one GP-5 and runs there with a Chocolate Plus (28 December 2026). The tuner did not open on that pedal with 0.9.0 and has not been confirmed since. DSP load was measured with 0.7.0 only: 47 %. Other pedals and long sessions are not tested yet.
 
 **Where it comes from:** the idea started with the Line 6 DL4, a delay pedal with a built-in looper. HALO takes that idea to the GP-5 and adds reverb. It is not a DL4 emulation and contains no Line 6 code. No affiliation with Line 6.
 
@@ -15,6 +15,20 @@ In LOOP, with a loop playing:
 - Hold D: freeze.
 
 The ring shows the speed and FWD or REV. Glitch (hold C) is something else: it repeats a tiny slice.
+
+## New in 0.10.1: the GP-5's own footswitch changes modes
+
+- FOOT SWITCH in the Loop menu: AUTO, LOOPER or MODES. AUTO is a looper on its own, as before. After the first key of a connected Chocolate a tap goes to the next mode (LOOP, DELAY, AMBIENT) and a hold loads the next sound. It is a looper again when Bluetooth is lost.
+- The next sound is the next saved one, P1 to P8. With none saved it is the next factory sound, delays in the DELAY bank and reverbs elsewhere. The loop keeps running.
+- PARA now goes round in the same order: LOOP, DELAY, AMBIENT.
+
+## New in 0.10.0: on/off on the far left, tuner in the menu
+
+- AMBIENT: A is Reverb on/off, hold A for the next reverb (Hall, Plate, Cloud). B is Freeze, hold B for Shimmer on/off.
+- DELAY: hold A for loop sync on/off (it also takes the tempo from a loop that is already there), hold B for the next note value.
+- Undo stays in LOOP: hold A.
+- TUNER in the Loop and Ambient menus opens the tuner with the PARA knob, no Chocolate needed. The sound during tuning is now called TUNER SND.
+- In 0.9.0 the tuner did not open on a real GP-5. The cause is not known yet; if the platform refuses, the screen now says NO TUNER.
 
 ## New in 0.9.0: cleaner sound, settings per type
 
@@ -74,14 +88,14 @@ What to know when playing:
 
 ## Installation
 
-The following example assumes OpenGP5 is checked out at /workspaces/OpenGP5 in a GitHub Codespace. You can adapt the path for another setup. Back up your currently working firmware, source folder and device settings (Launchpad). Upload HALO_GP5_v0.9_Source.zip to the release folder in OpenGP5 Explorer. If installing HALO for the first time, skip the two backup copy commands for HALO files that do not yet exist.
+The following example assumes OpenGP5 is checked out at /workspaces/OpenGP5 in a GitHub Codespace. You can adapt the path for another setup. Back up your currently working firmware, source folder and device settings (Launchpad). Upload HALO_GP5_v0.10.1_Source.zip to the release folder in OpenGP5 Explorer. If installing HALO for the first time, skip the two backup copy commands for HALO files that do not yet exist.
 
 ```bash
 cd /workspaces/OpenGP5
 mkdir -p backups/halo-previous
 cp -a firmwares/halo backups/halo-previous/
 cp -a build/GP-5_halo.bin backups/halo-previous/
-python3 -m zipfile -e release/HALO_GP5_v0.9_Source.zip firmwares
+python3 -m zipfile -e release/HALO_GP5_v0.10.1_Source.zip firmwares
 bash firmwares/halo/tests/run.sh
 bash firmwares/halo/tests/run_guitar.sh
 python3 firmwares/halo/platform_patch/chocolate_bluetooth.py
@@ -101,7 +115,7 @@ OpenGP5 documentation: https://opengp5.github.io/docs/
 | GP-5 footswitch | Short press | Rec / Dub / Play (on press; see timing notes) |
 | GP-5 footswitch | Double press | Play / Stop |
 | GP-5 footswitch | Hold 1.2 s | Global Clear, no release required |
-| PARA | Short press | LOOP → AMBIENT → DELAY |
+| PARA | Short press | LOOP → DELAY → AMBIENT |
 | PARA | Turn in main view | Loop level, reverb mix or delay mix (2% steps); switches Reverb or Delay on, at 0 off |
 | PARA | Hold | Open current bank settings; hold in menus to return |
 | PARA | Turn / press in list | Select and enter fine view |
@@ -117,8 +131,8 @@ Use one Chocolate Plus: Advanced Custom, one active group, MIDI channel 1, Contr
 
 | Switch | LOOP short | LOOP hold | AMBIENT short | AMBIENT hold | DELAY short | DELAY hold |
 |---|---|---|---|---|---|---|
-| A · CC80 | Rec/Dub/Play | Undo | Freeze | Undo | Delay on/off | Undo |
-| B · CC81 | Play/Stop | Clear* | Reverb | No action | Tap Tempo | No action |
+| A · CC80 | Rec/Dub/Play | Undo | Reverb on/off | Next reverb type | Delay on/off | Loop sync on/off |
+| B · CC81 | Play/Stop | Clear* | Freeze | Shimmer on/off | Tap Tempo | Next note value |
 | C · CC82 | One Shot/Retrigger | Glitch | Glitch | Stutter | Feedback step | Repeat |
 | D · CC83 | Half/Normal | Freeze | Tuner | Trails | Delay type | Trails |
 
@@ -131,14 +145,14 @@ Additional optional CC commands (value at least 64): CC84 Undo, 86 Reverse, 87 D
 Hold PARA to open the current bank's settings. Turn to highlight, short-press to enter the fine view. Changes take effect while turning. Short press to confirm/return to list, hold to go back to main view.
 
 ### Loop
-Level, Dry, DUB Fade, Quality, Rec Start, Speed, Tape Stop, Dive Bomb, Tuner, DSP Load, Version, Load Sound, Save Sound, Back.
+Level, Dry, DUB Fade, Quality, Rec Start, Foot Switch, Speed, Tape Stop, Dive Bomb, Tuner, Tuner Snd, DSP Load, Version, Load Sound, Save Sound, Back.
 
 Tape Stop and Dive Bomb affect the existing playing/overdubbing loop only, not the live dry guitar. They do not modify the stored audio. Tape Stop decelerates for approximately 0.8 seconds and stops; Dive slows for around 1.2 seconds, then rises to the previous speed. Trigger via the LOOP menu or optional CC93/94.
 
 ### Ambient
-Verb Type, Verb Mix, Decay, Tone, Pre Delay, Shimmer, Freeze Mix, Freeze Mode (Single/Stack), Freeze Fade, Glitch Mix, Glitch MS, Tails, Duck, FX Source, Factory, Load Sound, Save Sound, Tuner, Back.
+Verb Type, Verb Mix, Decay, Tone, Pre Delay, Shimmer, Freeze Mix, Freeze Mode (Single/Stack), Freeze Fade, Glitch Mix, Glitch MS, Tails, Duck, FX Source, Factory, Load Sound, Save Sound, Tuner, Tuner Snd, Back.
 
-Hall, Plate and Cloud are distinct variants of the same reverb tank. Pre-delay creates space between the played note and the reverb. Shimmer introduces a pitch-shifted return. Freeze Stack: press A to capture the first texture, press A again for a second texture, then A again to release both. In Single mode A toggles freeze normally.
+Hall, Plate and Cloud are distinct variants of the same reverb tank. Pre-delay creates space between the played note and the reverb. Shimmer introduces a pitch-shifted return. Freeze Stack: press B to capture the first texture, press B again for a second texture, then B again to release both. In Single mode B toggles freeze normally.
 
 ### Delay
 Type, Time MS, BPM, Division, Sync, Feedback, Repeat FB, Mix, Tone, Wow, Grain MS, Tails, Duck, FX Source, Factory, Load Sound, Save Sound, Back.
