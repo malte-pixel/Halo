@@ -123,7 +123,6 @@ Everything together
 PASS: all 25 guitar scenarios.
 
 HALO 0.11.0: host tests, 25 guitar scenarios and the official simulator with --check passed.
-PENDING: full target build, test on the pedal.
 
 Full target build of 0.11.0: passed, no warnings. GP5_LARGE 119908 of 124928 bytes, DSP stack 1240 of 4096,
 control stack 2280 of 4096, image 159072 bytes (28 December 2026).
