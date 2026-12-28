@@ -1,0 +1,166 @@
+PASS: codec, transport, one-shot, quarter/half/double speed, reverse, overdub, undo, clear, quality lock, capacity, sample processing
+PASS: fixed CC mapping, gestures, both clear holds, bank menus, presets, time/subdivision, motion, bank cycle, effects, tuner, settings, chord guard, display.
+PASS: DSP direct mix, clipping, six delay types, trails/cut, stereo reverb+shimmer, freeze, glitch/stutter, repeat stress test. Audio arrays: 108236 bytes.
+Quality 0: 4934 ms at normal speed (217600 stored samples).
+Quality 1: 9868 ms at normal speed (217600 stored samples).
+Quality 2: 19736 ms at normal speed (217600 stored samples).
+Quality 3: 9868 ms at normal speed (217600 stored samples).
+Quality 4: 4934 ms at normal speed (217600 stored samples).
+PASS: loop engine storage 232616 bytes; all 5 full-length captures.
+ADPCM sine SNR (44.1k, codec alone): 440 Hz 46.1 dB; 3 kHz 27.9 dB.
+HI codec SNR 220 Hz: 205.5 dB.
+HI codec SNR 1000 Hz: 65.2 dB.
+HI codec SNR 3000 Hz: 48.2 dB.
+PASS: no codec degradation on silent overdub at 100% feedback; exact multi-block undo after three overdub passes.
+PASS: complete tape stop and dive, loop tape preserved exactly.
+Action after press (100 ms tap):
+  foot   start recording    1 ms
+  foot   close take         2 ms
+  foot   end overdub        1 ms
+  MIDI A start recording    2 ms
+  MIDI B close and play     1 ms
+  MIDI B stop               2 ms
+  MIDI B play               1 ms
+Overdub lands late by (ms):
+  44K normal  0.00  reverse -0.00  half  0.00  double  0.01
+  22K normal -0.02  reverse -0.02  half -0.02  double -0.01
+  11K normal  0.02  reverse  0.02  half  0.03  double  0.05
+Take join 44K:  0.00 ms
+Take join 22K: -0.02 ms
+Take join 11K:  0.02 ms
+PASS: instant press actions, overdub alignment, gapless take join.
+Click score (1 = none): loop point 1.1, stop 0.6, clear 0.9, level step 0.5, overdub edges 1.1
+PASS: click-free loop point, transport and overdub edges.
+
+Direct sound
+  ok   effects off: output equals the guitar              0.00
+Record and loop
+  ok   double press closes and plays                      2.00
+  ok   loop equals the take (correlation)                 1.00
+  ok   loop in time after two rounds (ms)                -0.39
+  ok   every round identical                              1.00
+Overdub and undo
+  ok   A starts and ends the overdub                      2.00
+  ok   new layer is in the loop (dB)                     13.10
+  ok   overdub in time (ms)                              -0.39
+  ok   hold A: undo removes the layer (dB)               -0.07
+  ok   undo restores the first take                       1.00
+Stop, play, one shot
+  ok   B stops: only the guitar remains                   0.00
+  ok   B plays from the start                             0.00
+  ok   foot double press stops                            0.00
+  ok   C plays once, then stops                           0.00
+Clear
+  ok   hold B 1.2 s clears                                0.00
+  ok   hold foot 1.2 s clears                             0.00
+Reverse
+  ok   double press D: reverse                            1.00
+  ok   loop plays backwards (correlation)                 0.95
+Speeds
+  ok   D: half speed                                      1.00
+  ok   half speed sounds an octave lower (dB)            26.24
+  ok   double speed: octave up                           82.51
+  ok   quarter speed: two octaves down                  752.98
+  ok   back to normal speed                               2.00
+Tape stop and dive
+  ok   tape stop runs down and stops                      0.00
+  ok   dive bomb returns to speed                         0.00
+Loop quality
+  ok   44K loop fidelity                                  1.00
+  ok   22K loop fidelity                                  1.00
+  ok   11K loop fidelity                                  0.99
+HI quality
+  ok   22K HI loop fidelity                               1.00
+  ok     overdub is in the loop (level)                  71.32
+  ok     undo is off                                      0.00
+  ok   44K HI loop fidelity                               1.00
+  ok     overdub is in the loop (level)                 168.70
+  ok     undo is off                                      0.00
+Start on first note
+  ok   waits for the first note                           1.00
+  ok   starts with the note, in time (ms)                 0.23
+Limiter
+  ok   loud mix reaches full level                    32768.00
+  ok   limiter: clipped samples in 2 s                   27.00
+Reverb types
+  ok   Hall tail after 1 s (dB)                         -16.43
+  ok     stereo width (correlation L/R)                   0.06
+  ok   Plate tail after 1 s (dB)                        -29.79
+  ok     stereo width (correlation L/R)                  -0.49
+  ok   Cloud tail after 1 s (dB)                         -9.08
+  ok     stereo width (correlation L/R)                  -0.08
+  ok   Plate shorter than Hall shorter than Cloud        20.71
+Shimmer
+  ok   shimmer adds the octaves (dB)                     32.48
+  ok   shimmer stays bounded                             44.30
+Pre-delay
+  ok   pre-delay 90 ms delays the reverb (ms)            89.98
+Freeze
+  ok   freeze holds its level for 6 s (dB)                0.71
+  ok   freeze without dropouts (dB swing)                 4.19
+  ok   A again releases it                                0.00
+  ok   stack: two layers                                728.46
+  ok   third press releases both                          0.00
+Glitch and stutter
+  ok   glitch repeats a 60 ms slice (ms)                 60.00
+  ok   C again ends it                                    0.00
+  ok   hold C: stutter                                   32.00
+  ok   stutter slice doubles (ms)                        80.00
+Delay types
+  ok   Digital echo at 400 ms                           400.32
+  ok     repeats get quieter (dB)                       -16.99
+  ok   Tape echo at 400 ms                              400.39
+  ok     repeats get quieter (dB)                       -18.00
+  ok   Reverse returns the note                         552.49
+  ok     spread left/right                                0.56
+  ok   Analog echo at 400 ms                            400.54
+  ok     repeats get quieter (dB)                       -20.00
+  ok   Ping Pong echo at 400 ms                         400.32
+  ok     repeats get quieter (dB)                       -13.23
+  ok     jumps left, then right                         240.13
+  ok   Grain returns the note                           392.43
+  ok     spread left/right                                0.55
+Repeat and tails
+  ok   hold C: repeat                                     1.00
+  ok   repeat keeps the echo going (dB in 4 s)           -4.53
+  ok   new notes stay out during repeat                   0.35
+  ok   tails on: echo rings after switching off         670.44
+  ok   tails off: silence at once                         0.00
+Tempo
+  ok   tap tempo 450 ms                                 450.00
+  ok   eighth notes                                     225.00
+  ok   dotted eighth                                    337.00
+  ok   loop sync: 2 s loop gives 500 ms                 500.00
+  ok   MIDI clock 100 BPM gives 600 ms                  600.00
+Duck
+  ok   duck: echo steps back while playing (dB)         -13.97
+  ok     and returns in the pause (dB)                   -1.77
+FX source
+  ok   FX source LOOP vs LIVE with no guitar (dB)         3.42
+  ok   LIVE: guitar gets the echo                      2175.20
+  ok   LOOP: guitar stays dry                             1.00
+Presets and factory sounds
+  ok   sound saved to P4                                  3.00
+  ok   program change recalls it                         77.00
+  ok   factory sounds that sound                         11.00
+Levels and tuner
+  ok   loop level 50 % = -6 dB                           -5.99
+  ok   dry level 50 % = -6 dB                            -6.02
+  ok   D: tuner, THRU                                  1856.40
+  ok   tuner MUTE                                         0.00
+  ok   D closes the tuner                                 0.00
+Everything together
+  ok   audio link without gaps                            0.00
+  ok   everything together: peak                      24785.52
+  ok   no hard clicks (largest step)                   5907.03
+  ok   all off: it falls silent                           2.91
+PASS: all 25 guitar scenarios.
+
+HALO 0.9.0. Host C, UBSan; DSP: 80 random setting sequences with address and undefined-behaviour checks; official
+OpenGP5 simulator with --check (SDK commit 138df79). Control half compiles with the Andes compiler without warnings.
+Work per audio block, all effects on (x86 instructions, rough guide): 0.7.0 54,959, 0.9.0 60,246.
+On a GP-5, 0.7.0: 47 % DSP load with Shimmer reverb and Tape delay (28 December 2026).
+Full target build of 0.9.0: passed, no warnings. GP5_LARGE 119908 of 124928 bytes, DSP stack 1240 of 4096,
+control-processor stack 2280 of 4096. DSP emulator and simulator passed.
+On one GP-5 (28 December 2026): 0.9.0 runs, Bluetooth with a Chocolate Plus works.
+OPEN: DSP load of 0.9.0 on the pedal, other pedals, long sessions.
