@@ -6,6 +6,16 @@
 
 **Where it comes from:** the idea started with the Line 6 DL4, a delay pedal with a built-in looper. HALO takes that idea to the GP-5 and adds reverb. It is not a DL4 emulation and contains no Line 6 code. No affiliation with Line 6.
 
+## Half speed and reverse: both on D
+
+In LOOP, with a loop playing:
+
+- **Tap D once: half speed**, one octave lower. Tap again for normal speed.
+- **Tap D twice, quickly: reverse.** Tap twice again to go forwards.
+- Hold D: freeze.
+
+The ring shows the speed and FWD or REV. Glitch (hold C) is something else: it repeats a tiny slice.
+
 ## New in 0.9.0: cleaner sound, settings per type
 
 - Loop quality 22K HI and 44K HI: same length as 22K and 44K, much less noise. They use the undo memory, so there is no UNDO. The three older steps are unchanged.
