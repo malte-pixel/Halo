@@ -112,7 +112,7 @@ Presets and factory sounds
 Levels and tuner
   ok   loop level 50 % = -6 dB                           -5.99
   ok   dry level 50 % = -6 dB                            -6.02
-  ok   D: tuner, THRU                                  1856.40
+  ok   tuner, THRU                                     1856.40
   ok   tuner MUTE                                         0.00
   ok   D closes the tuner                                 0.00
 Everything together
@@ -122,7 +122,14 @@ Everything together
   ok   all off: it falls silent                           2.91
 PASS: all 25 guitar scenarios.
 
-HALO 0.10.1: host tests, 25 guitar scenarios, official simulator with --check and 24 random-input runs of about a minute passed.
+HALO 0.11.0: host tests, 25 guitar scenarios and the official simulator with --check passed.
+PENDING: full target build, test on the pedal.
+
+Full target build of 0.11.0: passed, no warnings. GP5_LARGE 119908 of 124928 bytes, DSP stack 1240 of 4096,
+control stack 2280 of 4096, image 159072 bytes (28 December 2026).
+On one GP-5 (28 December 2026): 0.11.0 runs, reported as working by its user. DSP load not measured, tuner accuracy not checked.
+
+Earlier report (0.10.1):
 Full target build of 0.10.1: passed, no warnings. GP5_LARGE 119908 of 124928 bytes, DSP stack 1240 of 4096,
 control-processor stack 2280 of 4096. DSP emulator and simulator passed.
 On one GP-5 (28 December 2026): 0.10.1 runs, half speed and reverse work from a Chocolate Plus.

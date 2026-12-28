@@ -1,8 +1,8 @@
-# HALO 0.10.1 — by Klangwelt Audio
+# HALO 0.11.0 — by Klangwelt Audio
 
 **Independent, unofficial AI-assisted / vibe-coded community experiment.** HALO was developed with AI assistance, guided by a guitarist's design ideas. It is not official GP-5 firmware and has no affiliation, endorsement, sponsorship or support from Valeton, the GP-5 product team, M-VAVE or OpenGP5. The OpenGP5 platform provides the development environment. Product names are used only to identify compatible hardware and platforms. Experimental software, no warranty; use at your own risk. Brand availability has not been checked.
 
-**Development status:** experimental. 0.10.1 passed the full target build, the DSP emulator, 25 simulated-guitar scenarios and the simulator. It was flashed to one GP-5 and runs there with a Chocolate Plus (28 December 2026). The tuner did not open on that pedal with 0.9.0 and has not been confirmed since. DSP load was measured with 0.7.0 only: 47 %. Other pedals and long sessions are not tested yet.
+**Development status:** experimental. 0.11.0 passed the host tests, 25 simulated-guitar scenarios and the simulator. Its full target build passed without warnings, and it runs on one GP-5 with a Chocolate Plus over Bluetooth (28 December 2026). The tuner opens there; how exact it is has not been checked. DSP load was measured with 0.7.0 only: 47 %.
 
 **Where it comes from:** the idea started with the Line 6 DL4, a delay pedal with a built-in looper. HALO takes that idea to the GP-5 and adds reverb. It is not a DL4 emulation and contains no Line 6 code. No affiliation with Line 6.
 
@@ -15,6 +15,17 @@ In LOOP, with a loop playing:
 - Hold D: freeze.
 
 The ring shows the speed and FWD or REV. Glitch (hold C) is something else: it repeats a tiny slice.
+
+## New in 0.11.0: clear marks, more double taps, tuner in the menu
+
+- Every key row has two halves. Left is the tap, right is the hold. A half is filled while its own function is on and flashes white while the foot is on it.
+- Double taps in DELAY and AMBIENT, the same in both. The single tap still acts at once.
+  - 2x A: the other effect on/off, without changing the mode (Reverb from DELAY, Delay from AMBIENT).
+  - 2x C: Glitch. On/off in DELAY; short, mid or long in AMBIENT.
+  - 2x D: one type back.
+- AMBIENT D is the next reverb, like D in DELAY. Hold A switches Duck on/off.
+- The tuner is no longer on a switch: Loop or Ambient menu, TUNER.
+- LOOP shows "2X D: REVERSE" in colour all the time, filled while the loop runs backwards.
 
 ## New in 0.10.1: the GP-5's own footswitch changes modes
 
@@ -88,14 +99,14 @@ What to know when playing:
 
 ## Installation
 
-The following example assumes OpenGP5 is checked out at /workspaces/OpenGP5 in a GitHub Codespace. You can adapt the path for another setup. Back up your currently working firmware, source folder and device settings (Launchpad). Upload HALO_GP5_v0.10.1_Source.zip to the release folder in OpenGP5 Explorer. If installing HALO for the first time, skip the two backup copy commands for HALO files that do not yet exist.
+The following example assumes OpenGP5 is checked out at /workspaces/OpenGP5 in a GitHub Codespace. You can adapt the path for another setup. Back up your currently working firmware, source folder and device settings (Launchpad). Upload HALO_GP5_v0.11_Source.zip to the release folder in OpenGP5 Explorer. If installing HALO for the first time, skip the two backup copy commands for HALO files that do not yet exist.
 
 ```bash
 cd /workspaces/OpenGP5
 mkdir -p backups/halo-previous
 cp -a firmwares/halo backups/halo-previous/
 cp -a build/GP-5_halo.bin backups/halo-previous/
-python3 -m zipfile -e release/HALO_GP5_v0.10.1_Source.zip firmwares
+python3 -m zipfile -e release/HALO_GP5_v0.11_Source.zip firmwares
 bash firmwares/halo/tests/run.sh
 bash firmwares/halo/tests/run_guitar.sh
 python3 firmwares/halo/platform_patch/chocolate_bluetooth.py
@@ -123,7 +134,7 @@ OpenGP5 documentation: https://opengp5.github.io/docs/
 | PARA | Short press in fine view | Confirm, return to list |
 | VOL | Turn | Master output level |
 
-Clear deletes the RAM recording and ends Freeze, Glitch and Repeat, but does not disable Reverb or Delay. Loops persist across bank changes. D in Ambient opens the actual native chromatic tuner; PARA selects Mute/Thru, D closes it. Mute pauses the SDK audio link.
+Clear deletes the RAM recording and ends Freeze, Glitch and Repeat, but does not disable Reverb or Delay. Loops persist across bank changes. TUNER in the Loop and Ambient menus (or CC91) opens the native chromatic tuner; PARA selects Mute/Thru, D closes it. Mute pauses the SDK audio link.
 
 ## Chocolate mapping
 
@@ -131,10 +142,12 @@ Use one Chocolate Plus: Advanced Custom, one active group, MIDI channel 1, Contr
 
 | Switch | LOOP short | LOOP hold | AMBIENT short | AMBIENT hold | DELAY short | DELAY hold |
 |---|---|---|---|---|---|---|
-| A · CC80 | Rec/Dub/Play | Undo | Reverb on/off | Next reverb type | Delay on/off | Loop sync on/off |
+| A · CC80 | Rec/Dub/Play | Undo | Reverb on/off | Duck on/off | Delay on/off | Loop sync on/off |
 | B · CC81 | Play/Stop | Clear* | Freeze | Shimmer on/off | Tap Tempo | Next note value |
 | C · CC82 | One Shot/Retrigger | Glitch | Glitch | Stutter | Feedback step | Repeat |
-| D · CC83 | Half/Normal | Freeze | Tuner | Trails | Delay type | Trails |
+| D · CC83 | Half/Normal, 2x Reverse | Freeze | Next reverb type | Trails | Next delay type | Trails |
+
+Double taps in AMBIENT and DELAY: 2x A the other effect, 2x C Glitch, 2x D one type back.
 
 *B in LOOP: hold 1.2 seconds, then release within 6 seconds. Releasing early cancels the Clear (Play/Stop has already happened on the press); no Clear on a lost BLE release. B hold in Ambient and Delay does nothing. Double-press D in LOOP within 260 ms for Reverse.
 
