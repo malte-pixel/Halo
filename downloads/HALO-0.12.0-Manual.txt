@@ -2,7 +2,7 @@
 
 **Independent, unofficial AI-assisted / vibe-coded community experiment.** HALO was developed with AI assistance, guided by a guitarist's design ideas. It is not official GP-5 firmware and has no affiliation, endorsement, sponsorship or support from Valeton, the GP-5 product team, M-VAVE or OpenGP5. The OpenGP5 platform provides the development environment. Product names are used only to identify compatible hardware and platforms. Experimental software, no warranty; use at your own risk. Brand availability has not been checked.
 
-**Development status:** experimental. 0.12.0 passed the host tests, 29 simulated-guitar scenarios and the simulator. Its full target build passed without warnings. Its test on a pedal is still open. 0.11.0 runs on one GP-5 with a Chocolate Plus over Bluetooth (28 December 2026). The tuner opens there; how exact it is has not been checked. DSP load was measured with 0.7.0 only: 47 %.
+**Development status:** experimental. 0.12.0 passed the host tests, 29 simulated-guitar scenarios, the simulator and its full target build without warnings. It runs on one GP-5: its user went through all functions with switches and screen (29 December 2026). How it sounds there has not been judged yet. DSP load on that pedal: 51 % at the highest. The tuner opens; how exact it is has not been checked.
 
 **Where it comes from:** the idea started with the Line 6 DL4, a delay pedal with a built-in looper. HALO takes that idea to the GP-5 and adds reverb. It is not a DL4 emulation and contains no Line 6 code. No affiliation with Line 6.
 
