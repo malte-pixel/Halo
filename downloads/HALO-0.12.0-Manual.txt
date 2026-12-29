@@ -155,7 +155,7 @@ python3 tools/dsp_emu_check.py build/GP-5_halo.bin
 python3 tools/simulate.py halo --script firmwares/halo/SIM_TEST.txt --seconds 7 --check
 ```
 
-Check each step individually. Keep backups outside firmwares so the SDK does not find duplicate firmware IDs. Download a separate backup to your computer. The build must report HALO 0.9.0 and complete both app and DSP sections. Review RAM and stack reports, investigate all build warnings, verify emulator ALL OK and a successful simulator --check. **Do not flash if anything fails or remains unclear.** Only after checks pass, download build/GP-5_halo.bin and use the OpenGP5 Web Flasher with a spare GP-5. Do not disconnect USB or power during flashing. Firmware ID halo and existing parameter names remain the same, but additional stored parameters and preset slots may not be retained by a downgrade.
+Check each step individually. Keep backups outside firmwares so the SDK does not find duplicate firmware IDs. Download a separate backup to your computer. The build must report HALO 0.12.0 and complete both app and DSP sections. Review RAM and stack reports, investigate all build warnings, verify emulator ALL OK and a successful simulator --check. **Do not flash if anything fails or remains unclear.** Only after checks pass, download build/GP-5_halo.bin and use the OpenGP5 Web Flasher with a spare GP-5. Do not disconnect USB or power during flashing. Firmware ID halo and existing parameter names remain the same, but additional stored parameters and preset slots may not be retained by a downgrade.
 
 OpenGP5 documentation: https://opengp5.github.io/docs/
 
@@ -269,7 +269,7 @@ The separate browser utility configures Chocolate Plus, not GP-5 firmware. It ca
 6. Verify A–D: channel 1, CC80–83, 127 on press, 0 on release.
 7. Disconnect the app and test with GP-5. Use USB host following the device manuals, or switch to H and try direct Bluetooth.
 
-Real hardware communication is not yet verified. If reading or writing fails, do not blindly retry. Keep the original FCP backup. Only documented FootCtrlPlus_012 and FootCtrlPlus_016 identities are supported by the current app. See the dedicated HALO Connect guide for recovery and protocol details.
+Real hardware communication is not yet verified. If reading or writing fails, do not blindly retry. Keep the original FCP backup. Chocolate Plus versions 010, 012, 013 and 016 are supported by the current app (HALO Setup on the website); it never writes to others. See the dedicated HALO Connect guide for recovery and protocol details.
 
 **Chocolate Plus over Bluetooth (0.8.0):** program the HALO profile once over USB (switch on U). Then unplug it, close all MIDI apps, forget the Chocolate on your phone or switch the phone's Bluetooth off. Set the Chocolate's switch to H, switch it on near the GP-5 and wait for BT CONNECTED. If its Bluetooth is off, hold B+C for about 3 seconds. There is nothing to pair, and it should connect again after either device was off.
 

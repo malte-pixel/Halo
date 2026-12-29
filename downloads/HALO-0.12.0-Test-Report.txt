@@ -17,7 +17,7 @@ Stop, play, one shot
   ok   foot double press stops                            0.00
   ok   C plays once, then stops                           0.00
 Clear
-  ok   hold B 1.2 s clears                                0.00
+  ok   stopped, hold B 1.2 s: clears                      0.00
   ok   hold foot 1.2 s clears                             0.00
 Reverse
   ok   double press D: reverse                            1.00
@@ -31,6 +31,22 @@ Speeds
 Tape stop and dive
   ok   tape stop runs down and stops                      0.00
   ok   dive bomb returns to speed                         0.00
+Dive on D
+  ok   nothing wet: the guitar stays untouched            0.00
+  ok   loop held three octaves down (55 : 440 Hz)      1025.79
+  ok   and back up when let go                            1.56
+  ok   loop: no click on the way back (1 = none)          1.00
+  ok   freeze falls two octaves (110 : 440 Hz)          238.17
+  ok   and comes back                                     1.59
+  ok   level as before (dB)                              -0.26
+  ok   no holes while held (dB swing)                     6.16
+  ok   no clicks                                          0.04
+  ok   off: silent                                        0.00
+  ok   hall and shimmer dive: peak                    18587.73
+In time after a dive
+  ok   after a dive the loop is itself again              1.00
+  ok   and in time with the band (ms)                    -0.75
+  ok   2x C leaves it in time too (ms)                   -1.29
 Loop quality
   ok   44K loop fidelity                                  1.00
   ok   22K loop fidelity                                  1.00
@@ -67,11 +83,27 @@ Freeze
   ok   B again releases it                                0.00
   ok   stack: two layers                                728.46
   ok   third press releases both                          0.00
+Freeze in LOOP
+  ok   loop plays on, freeze is on                        2.00
+  ok   loop stopped: the frozen sound stays            1507.92
+  ok   2x B again: freeze is off                          2.00
+  ok   and the loop is in time (s off)                    0.00
+Chop
+  ok   2x B in LOOP: chop, the loop plays on              2.00
+  ok   stays on the beat (shift in ms over 4 s)           0.00
+  ok   second half of each eighth is silent               0.00
+  ok   no clicks (largest step)                        1983.00
+  ok   2x B again: off                                    0.00
+  ok   itself again and in time after 9 rounds (ms)      -0.02
+  ok   hold B: chop only while held                       0.00
+  ok   the direct guitar is never cut                     0.00
 Glitch and stutter
   ok   glitch repeats a 60 ms slice (ms)                 60.00
-  ok   C again ends it                                    0.00
-  ok   hold C: stutter                                   32.00
-  ok   stutter slice doubles (ms)                        80.00
+  ok   2x C again: stutter                                1.00
+  ok   stutter slice is longer (ms)                      92.88
+  ok   and 2x C once more ends it                         0.00
+  ok   hold C: fast glitch, 22 ms (ms)                   22.00
+  ok   let go: over at once                               0.00
 Delay types
   ok   Digital echo at 400 ms                           400.32
   ok     repeats get quieter (dB)                       -16.99
@@ -87,7 +119,7 @@ Delay types
   ok   Grain returns the note                           392.43
   ok     spread left/right                                0.55
 Repeat and tails
-  ok   hold C: repeat                                     1.00
+  ok   hold A: repeat                                     1.00
   ok   repeat keeps the echo going (dB in 4 s)           -4.53
   ok   new notes stay out during repeat                   0.35
   ok   tails on: echo rings after switching off         670.44
@@ -118,15 +150,17 @@ Levels and tuner
 Everything together
   ok   audio link without gaps                            0.00
   ok   everything together: peak                      24785.52
-  ok   no hard clicks (largest step)                   5907.03
-  ok   all off: it falls silent                           2.91
-PASS: all 25 guitar scenarios.
+  ok   no hard clicks (largest step)                   5197.75
+  ok   all off: it falls silent                           2.85
+PASS: all 29 guitar scenarios.
 
 HALO 0.12.0: host tests, 29 guitar scenarios (new: dive on D, in time after a dive, freeze in LOOP, chop) and the official simulator with --check passed.
 Full target build of 0.12.0: passed, no warnings. GP5_LARGE 120764 of 124928 bytes, DSP variables 9020 of 19968, DSP stack 1264 of 4096,
 control stack 2280 of 4096, image 163264 bytes (29 December 2026).
 On one GP-5 (29 December 2026): 0.12.0 runs, all functions respond as described, highest DSP load 51 %.
-OPEN: judging the sound on the pedal, tuner accuracy, other pedals, long sessions.
+Its user played it with a guitar (29 December 2026): works, the dive was liked, Shimmer is too strong, Stutter too slow. Some noise was heard; the cause is not known.
+KNOWN BUG: a Glitch left on with 2x C keeps buzzing after changing the mode while the screen says FX OFF. Go back to LOOP and tap C twice until it is off. Fixed in the next version.
+OPEN: tuner accuracy, measured audio latency, other pedals, long sessions.
 
 Earlier report (0.11.0):
 HALO 0.11.0: host tests, 25 guitar scenarios and the official simulator with --check passed.
