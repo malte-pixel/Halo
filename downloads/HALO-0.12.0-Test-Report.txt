@@ -122,6 +122,12 @@ Everything together
   ok   all off: it falls silent                           2.91
 PASS: all 25 guitar scenarios.
 
+HALO 0.12.0: host tests, 29 guitar scenarios (new: dive on D, in time after a dive, freeze in LOOP, chop) and the official simulator with --check passed.
+Full target build of 0.12.0: passed, no warnings. GP5_LARGE 120764 of 124928 bytes, DSP variables 9020 of 19968, DSP stack 1264 of 4096,
+control stack 2280 of 4096, image 163264 bytes (29 December 2026).
+PENDING: test on the pedal, DSP load.
+
+Earlier report (0.11.0):
 HALO 0.11.0: host tests, 25 guitar scenarios and the official simulator with --check passed.
 
 Full target build of 0.11.0: passed, no warnings. GP5_LARGE 119908 of 124928 bytes, DSP stack 1240 of 4096,

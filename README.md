@@ -5,8 +5,8 @@ A free, unofficial community firmware by Klangwelt Audio: looper, delay and reve
 **Website, sound demos and install guide: https://malte-pixel.github.io/Halo/**
 
 - Firmware: [downloads/GP-5_halo.bin](downloads/GP-5_halo.bin)
-- Source code: [downloads/HALO_GP5_v0.11_Source.zip](downloads/HALO_GP5_v0.11_Source.zip)
-- Manual: [downloads/HALO-0.11.0-Manual.txt](downloads/HALO-0.11.0-Manual.txt)
+- Source code: [downloads/HALO_GP5_v0.12_Source.zip](downloads/HALO_GP5_v0.12_Source.zip)
+- Manual: [downloads/HALO-0.12.0-Manual.txt](downloads/HALO-0.12.0-Manual.txt)
 - Licences of the open source code used: [downloads/HALO-Third-Party-Notices.txt](downloads/HALO-Third-Party-Notices.txt)
 
 Experimental, no warranty, use at your own risk. Tested on one GP-5 so far. Made with help from AI. Not made, supported or approved by Valeton, M-VAVE, Line 6 or OpenGP5.

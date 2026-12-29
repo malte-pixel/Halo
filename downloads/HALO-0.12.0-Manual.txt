@@ -1,8 +1,8 @@
-# HALO 0.11.0 — by Klangwelt Audio
+# HALO 0.12.0 — by Klangwelt Audio
 
 **Independent, unofficial AI-assisted / vibe-coded community experiment.** HALO was developed with AI assistance, guided by a guitarist's design ideas. It is not official GP-5 firmware and has no affiliation, endorsement, sponsorship or support from Valeton, the GP-5 product team, M-VAVE or OpenGP5. The OpenGP5 platform provides the development environment. Product names are used only to identify compatible hardware and platforms. Experimental software, no warranty; use at your own risk. Brand availability has not been checked.
 
-**Development status:** experimental. 0.11.0 passed the host tests, 25 simulated-guitar scenarios and the simulator. Its full target build passed without warnings, and it runs on one GP-5 with a Chocolate Plus over Bluetooth (28 December 2026). The tuner opens there; how exact it is has not been checked. DSP load was measured with 0.7.0 only: 47 %.
+**Development status:** experimental. 0.12.0 passed the host tests, 29 simulated-guitar scenarios and the simulator. Its full target build passed without warnings. Its test on a pedal is still open. 0.11.0 runs on one GP-5 with a Chocolate Plus over Bluetooth (28 December 2026). The tuner opens there; how exact it is has not been checked. DSP load was measured with 0.7.0 only: 47 %.
 
 **Where it comes from:** the idea started with the Line 6 DL4, a delay pedal with a built-in looper. HALO takes that idea to the GP-5 and adds reverb. It is not a DL4 emulation and contains no Line 6 code. No affiliation with Line 6.
 
@@ -12,9 +12,49 @@ In LOOP, with a loop playing:
 
 - **Tap D once: half speed**, one octave lower. Tap again for normal speed.
 - **Tap D twice, quickly: reverse.** Tap twice again to go forwards.
-- Hold D: freeze.
+- Hold D: dive bomb. The loop falls for as long as you hold it, and comes back up when you let go.
 
-The ring shows the speed and FWD or REV. Glitch (hold C) is something else: it repeats a tiny slice.
+The ring shows the speed and FWD or REV. Glitch (tap C twice) is something else: it repeats a tiny slice.
+
+## New in 0.12.0: play the holds, open a value with a double tap, four halos
+
+**Hold = an effect for as long as your foot stays down, the same in every mode**
+
+- **Hold B: Chop.** Loop and effects are cut into steps, in time with the loop (without a loop: with the delay time). Turn PARA meanwhile for the speed: 1/4, 1/8, triplets, 1/16.
+- **Hold C: Glitch.** A slice of 22 ms, repeated very fast.
+- **Hold D: Dive bomb.** Loop, delay, reverb and freeze fall while you hold it. Let go and the loop is back in time, exactly where it would have been.
+- They start after 0.35 s and end by themselves after 6 s. C and D go together. Your direct guitar is never cut and never falls.
+- Hold A is not an effect: Undo in LOOP, Repeat in DELAY, Duck in AMBIENT.
+
+**Double tap**
+
+| | LOOP | DELAY | AMBIENT |
+|---|---|---|---|
+| 2x A | (plain, so Undo stays safe) | Reverb on/off | Delay on/off |
+| 2x B | Freeze | (tap tempo) | opens Shimmer |
+| 2x C | Glitch, Stutter, off | opens Feedback | opens Decay |
+| 2x D | Reverse | opens Type | opens Type |
+
+- **Opens** means: the value appears large and PARA turns it at once, without the menu. It closes 4 s later, 1.5 s after the last turn, or when you press PARA. The second tap takes back what the first one did, so nothing else changes.
+- **You can change every double tap in the menu:** hold PARA, turn to 2X A, 2X B, 2X C or 2X D, press, choose, press. Off, Glitch (stays on, then Stutter), Chop (stays on), Wash (the reverb wide open), Reverb or Delay on/off, type Back, Tape stop, Reverse, Freeze, Open. 2x D in LOOP is always Reverse. LOOP has its own choices, DELAY and AMBIENT share theirs.
+- The last line of the screen always shows your choice. What is on stays filled in.
+
+**PARA follows your foot**
+
+After a single tap PARA belongs to that switch too:
+
+| Mode | nothing, A | B | C | D |
+|---|---|---|---|---|
+| DELAY | Mix | Time | Feedback | Wow (Tape, Analog), Grain length, else Tone |
+| AMBIENT | Mix | Freeze level | Decay | Tone |
+
+Press PARA while the big ring is open, or wait 8 s, and PARA is the level or mix again. A needs no tap for its mix: it only switches the effect on and off.
+
+**Screen:** DELAY and AMBIENT show four small halos, one for each switch, with its value. The bright one is what PARA turns now. Colour sits only behind the word it belongs to.
+
+**Deleting a loop:** stop it with B, wait a moment, then hold B for 1.2 s and let go. A playing loop can no longer be deleted by accident. In LOOP, B stops at once; if it turns out to be a hold or a double tap, the loop goes on in time after a short gap.
+
+**Moved:** AMBIENT tap B is Freeze, tap C is the reverb's length. Loop sync, note value and Tails: Delay and Ambient menu. Tape stop: Loop menu or a double tap. GLITCH MS, FREEZE MIX and CHOP SPEED are in every menu.
 
 ## New in 0.11.0: clear marks, more double taps, tuner in the menu
 
@@ -93,20 +133,20 @@ What to know when playing:
 - From STOP, one foot press plays at once and overdubs after the double-press window.
 - Double press while recording closes the take on the first press and plays; the short overdub in between is removed.
 - Double press on an empty loop keeps recording.
-- Holding to clear a stopped loop can sound for up to about 0.3 s. Holding B while playing stops first, then clears on release.
+- Holding to clear a stopped loop can sound for up to about 0.3 s.
 - Holding A or C after an instant effect press restores that effect.
 - If a Chocolate setup sends two buttons as a chord, the first button in Loop can already have acted.
 
 ## Installation
 
-The following example assumes OpenGP5 is checked out at /workspaces/OpenGP5 in a GitHub Codespace. You can adapt the path for another setup. Back up your currently working firmware, source folder and device settings (Launchpad). Upload HALO_GP5_v0.11_Source.zip to the release folder in OpenGP5 Explorer. If installing HALO for the first time, skip the two backup copy commands for HALO files that do not yet exist.
+The following example assumes OpenGP5 is checked out at /workspaces/OpenGP5 in a GitHub Codespace. You can adapt the path for another setup. Back up your currently working firmware, source folder and device settings (Launchpad). Upload HALO_GP5_v0.12_Source.zip to the release folder in OpenGP5 Explorer. If installing HALO for the first time, skip the two backup copy commands for HALO files that do not yet exist.
 
 ```bash
 cd /workspaces/OpenGP5
 mkdir -p backups/halo-previous
 cp -a firmwares/halo backups/halo-previous/
 cp -a build/GP-5_halo.bin backups/halo-previous/
-python3 -m zipfile -e release/HALO_GP5_v0.11_Source.zip firmwares
+python3 -m zipfile -e release/HALO_GP5_v0.12_Source.zip firmwares
 bash firmwares/halo/tests/run.sh
 bash firmwares/halo/tests/run_guitar.sh
 python3 firmwares/halo/platform_patch/chocolate_bluetooth.py
@@ -142,14 +182,14 @@ Use one Chocolate Plus: Advanced Custom, one active group, MIDI channel 1, Contr
 
 | Switch | LOOP short | LOOP hold | AMBIENT short | AMBIENT hold | DELAY short | DELAY hold |
 |---|---|---|---|---|---|---|
-| A · CC80 | Rec/Dub/Play | Undo | Reverb on/off | Duck on/off | Delay on/off | Loop sync on/off |
-| B · CC81 | Play/Stop | Clear* | Freeze | Shimmer on/off | Tap Tempo | Next note value |
-| C · CC82 | One Shot/Retrigger | Glitch | Glitch | Stutter | Feedback step | Repeat |
-| D · CC83 | Half/Normal, 2x Reverse | Freeze | Next reverb type | Trails | Next delay type | Trails |
+| A · CC80 | Rec/Dub/Play | Undo | Reverb on/off, 2x Delay | Duck on/off | Delay on/off, 2x Reverb | Repeat |
+| B · CC81 | Play/Stop | Playing: Chop. Stopped: Clear* | Freeze | Chop | Tap Tempo | Chop |
+| C · CC82 | One Shot/Retrigger | Glitch while held | Decay step | Glitch while held | Feedback step | Glitch while held |
+| D · CC83 | Half/Normal, 2x Reverse | Dive while held | Next reverb type | Dive while held | Next delay type | Dive while held |
 
-Double taps in AMBIENT and DELAY: 2x A the other effect, 2x C Glitch, 2x D one type back.
+Double taps: see New in 0.12.0; they can be changed in the menu.
 
-*B in LOOP: hold 1.2 seconds, then release within 6 seconds. Releasing early cancels the Clear (Play/Stop has already happened on the press); no Clear on a lost BLE release. B hold in Ambient and Delay does nothing. Double-press D in LOOP within 260 ms for Reverse.
+*B in LOOP with a stopped loop: hold 1.2 seconds, then release within 6 seconds. Releasing early cancels the Clear (Play/Stop has already happened on the press); no Clear on a lost BLE release. B hold in Ambient and Delay is Chop and never clears. Double-press D in LOOP within 260 ms for Reverse.
 
 Additional optional CC commands (value at least 64): CC84 Undo, 86 Reverse, 87 Double, 88 Normal, 89 Half/Normal, 90 Bank, 91 Tuner, 92 Quarter, 93 Tape Stop, 94 Dive. CC85 Clear is deliberately disabled. Program Change 0–7 loads stored sounds. Optional CC mapping is not needed if you use the PARA menu instead.
 
@@ -160,7 +200,7 @@ Hold PARA to open the current bank's settings. Turn to highlight, short-press to
 ### Loop
 Level, Dry, DUB Fade, Quality, Rec Start, Foot Switch, Speed, Tape Stop, Dive Bomb, Tuner, Tuner Snd, DSP Load, Version, Load Sound, Save Sound, Back.
 
-Tape Stop and Dive Bomb affect the existing playing/overdubbing loop only, not the live dry guitar. They do not modify the stored audio. Tape Stop decelerates for approximately 0.8 seconds and stops; Dive slows for around 1.2 seconds, then rises to the previous speed. Trigger via the LOOP menu or optional CC93/94.
+Tape Stop and the Dive Bomb menu item affect the existing playing/overdubbing loop only, not the live dry guitar. They do not modify the stored audio. Tape Stop decelerates for approximately 0.8 seconds and stops; Dive slows for around 1.2 seconds, then rises to the previous speed. Trigger via the LOOP menu or optional CC93/94.
 
 ### Ambient
 Verb Type, Verb Mix, Decay, Tone, Pre Delay, Shimmer, Freeze Mix, Freeze Mode (Single/Stack), Freeze Fade, Glitch Mix, Glitch MS, Tails, Duck, FX Source, Factory, Load Sound, Save Sound, Tuner, Tuner Snd, Back.
