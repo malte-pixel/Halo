@@ -1,0 +1,268 @@
+Self oscillation
+  ok   Crystal: A held, it builds up and stays (dB)      13.59
+  ok     never louder than (peak)                      3696.91
+  ok     let go: it rings out                             0.00
+  ok   Tape: A held                                      23.68
+  ok     never louder than (peak)                      6201.00
+  ok     climbs an octave (ratio)                         1.96
+  ok     let go: it rings out                             0.00
+  ok   Analog: A held                                    24.27
+  ok     never louder than (peak)                      5918.06
+  ok     climbs an octave (ratio)                         1.96
+  ok     let go: it rings out                             0.00
+Freeze pitch
+  ok   A held: freeze only while held                     0.00
+  ok   let go: it fades                                 999.37
+  ok   freeze pitch (Hz)                                446.04
+  ok   freeze pitch (Hz)                                110.18
+  ok   freeze pitch (Hz)                                332.82
+  ok   freeze pitch (Hz)                                221.24
+  ok   no clicks between pitches                        538.19
+Micro
+  ok   Half speed: an octave down (Hz)                  221.53
+  ok   Reverse (Hz)                                     443.70
+  ok   Half reverse (Hz)                                220.64
+  ok   Octave up (Hz)                                   881.64
+  ok   A held: the phrase goes round                    154.51
+  ok   let go: silence again                              0.00
+  ok   stereo                                             0.84
+Crystal
+  ok   Fifth: first echo (Hz)                           333.96
+  ok     second echo, higher again (Hz)                 500.33
+  ok   Octave: first echo (Hz)                          442.27
+  ok     second echo, higher again (Hz)                 884.54
+  ok   Octave down (Hz)                                 112.35
+  ok   Octave backwards (Hz)                            440.51
+Reverse phrases
+  ok   0.5 s phrases: a true mirror image                 0.97
+  ok   1 s phrases: a true mirror image                   0.99
+  ok   an octave up (Hz)                                442.25
+Arpeggio
+  ok   UP plays all five notes (bits)                    31.00
+  ok   and is loud enough                              1061.91
+  ok   no hard clicks                                   513.06
+  ok   freeze off: the arpeggio ends                      0.00
+Worn
+  ok   the loop drifts (cents, end to end)               96.76
+  ok   level (dB)                                        -2.12
+  ok   off: the loop is itself again                      1.00
+  ok   loop stopped: no hiss                              0.00
+  ok   the direct guitar stays clean                      0.00
+Direct sound
+  ok   effects off: output equals the guitar              0.00
+Record and loop
+  ok   double press closes and plays                      2.00
+  ok   loop equals the take (correlation)                 1.00
+  ok   loop in time after two rounds (ms)                -0.39
+  ok   every round identical                              1.00
+Overdub and undo
+  ok   A starts and ends the overdub                      2.00
+  ok   new layer is in the loop (dB)                     13.10
+  ok   overdub in time (ms)                              -0.39
+  ok   hold A: undo removes the layer (dB)               -0.07
+  ok   undo restores the first take                       1.00
+Stop, play, one shot
+  ok   B stops: only the guitar remains                   0.00
+  ok   B plays from the start                             0.00
+  ok   foot double press stops                            0.00
+  ok   C plays once, then stops                           0.00
+Clear
+  ok   stopped, hold B 1.2 s: clears                      0.00
+  ok   hold foot 1.2 s clears                             0.00
+Reverse
+  ok   double press D: reverse                            1.00
+  ok   loop plays backwards (correlation)                 0.95
+Speeds
+  ok   D: half speed                                      1.00
+  ok   half speed sounds an octave lower (dB)            26.24
+  ok   double speed: octave up                           82.51
+  ok   quarter speed: two octaves down                  752.98
+  ok   back to normal speed                               2.00
+Tape stop and dive
+  ok   tape stop runs down and stops                      0.00
+  ok   dive bomb returns to speed                         0.00
+Dive on D
+  ok   nothing wet: the guitar stays untouched            0.00
+  ok   loop held three octaves down (55 : 440 Hz)      1025.79
+  ok   and back up when let go                            1.56
+  ok   loop: no click on the way back (1 = none)          1.00
+  ok   freeze falls two octaves (110 : 440 Hz)            6.34
+  ok   and comes back                                     0.72
+  ok   level as before (dB)                              -0.05
+  ok   no holes while held (dB swing)                     2.02
+  ok   no clicks                                          0.03
+  ok   off: silent                                        0.00
+  ok   hall and shimmer dive: peak                    18568.36
+In time after a dive
+  ok   after a dive the loop is itself again              1.00
+  ok   and in time with the band (ms)                    -0.75
+  ok   2x C leaves it in time too (ms)                   -1.29
+Loop quality
+  ok   44K loop fidelity                                  1.00
+  ok   22K loop fidelity                                  1.00
+  ok   11K loop fidelity                                  0.99
+HI quality
+  ok   22K HI loop fidelity                               1.00
+  ok     overdub is in the loop (level)                  71.32
+  ok     undo is off                                      0.00
+  ok   44K HI loop fidelity                               1.00
+  ok     overdub is in the loop (level)                 168.70
+  ok     undo is off                                      0.00
+Start on first note
+  ok   waits for the first note                           1.00
+  ok   starts with the note, in time (ms)                 0.23
+Limiter
+  ok   loud mix reaches full level                    32768.00
+  ok   limiter: clipped samples in 2 s                   31.00
+Reverb types
+  ok   Reverb, decay 30: tail after 1 s (dB)            -31.53
+  ok     stereo width (correlation L/R)                   0.04
+  ok   decay 55                                         -12.91
+  ok     stereo width (correlation L/R)                   0.07
+  ok   decay 80                                          -5.51
+  ok     stereo width (correlation L/R)                  -0.12
+  ok   longer with DECAY                                 26.03
+  ok   BLOOM: it opens slowly (dB more from 0.1 to 1.2 s)    11.05
+Shimmer
+  ok   shimmer adds the octaves (dB)                      9.87
+  ok     and stays below the note itself (dB)            -0.12
+  ok   shimmer stays bounded                            251.35
+Pre-delay
+  ok   pre-delay 90 ms delays the reverb (ms)            89.98
+Freeze
+  ok   freeze holds its level for 6 s (dB)               -0.39
+  ok   freeze without dropouts (dB swing)                 3.74
+  ok   B again releases it                                0.00
+  ok   stack: two layers                               1015.59
+  ok   third press releases both                          0.00
+Freeze in LOOP
+  ok   loop plays on, freeze is on                        2.00
+  ok   loop stopped: the frozen sound stays            1746.69
+  ok   2x B again: freeze is off                          2.00
+  ok   and the loop is in time (s off)                    0.00
+Chop
+  ok   2x B in LOOP: chop, the loop plays on              2.00
+  ok   stays on the beat (shift in ms over 4 s)           0.00
+  ok   second half of each eighth is silent               0.00
+  ok   no clicks (largest step)                        1983.00
+  ok   2x B again: off                                    0.00
+  ok   itself again and in time after 9 rounds (ms)      -0.02
+  ok   hold B: chop only while held                       0.00
+  ok   the direct guitar is never cut                     0.00
+Glitch and stutter
+  ok   glitch repeats a 60 ms slice (ms)                 60.00
+  ok   2x C again: stutter                                1.00
+  ok   stutter is twice as fast (ms)                     29.98
+  ok   and 2x C once more ends it                         0.00
+  ok   hold C: fast glitch, 22 ms (ms)                   21.97
+  ok   let go: over at once                               0.00
+Delay types
+  ok   Crystal returns the note                         527.69
+  ok     spread left/right                                0.64
+  ok   Tape echo at 400 ms                              400.39
+  ok     repeats get quieter (dB)                       -17.97
+  ok   Reverse returns the note                         542.07
+  ok     spread left/right                                0.61
+  ok   Analog echo at 400 ms                            400.54
+  ok     repeats get quieter (dB)                       -19.98
+  ok   Micro returns the note                          1711.36
+  ok     spread left/right                                0.68
+Repeat and tails
+  ok   2x A as REPEAT                                     1.00
+  ok   repeat keeps the echo going (dB in 4 s)           -7.48
+  ok   new notes stay out during repeat                   0.02
+  ok   tails on: echo rings after switching off         145.47
+  ok   tails off: silence at once                         0.00
+Tempo
+  ok   tap tempo 450 ms                                 450.00
+  ok   eighth notes                                     225.00
+  ok   dotted eighth                                    337.00
+  ok   loop sync: 2 s loop gives 500 ms                 500.00
+  ok   MIDI clock 100 BPM gives 600 ms                  600.00
+Duck
+  ok   duck: echo steps back while playing (dB)         -13.89
+  ok     and returns in the pause (dB)                   -2.51
+FX source
+  ok   FX source LOOP vs LIVE with no guitar (dB)         1.19
+  ok   LIVE: guitar gets the echo                      1019.65
+  ok   LOOP: guitar stays dry                             0.00
+Presets and factory sounds
+  ok   sound saved to P4                                  3.00
+  ok   program change recalls it                         77.00
+  ok   factory sounds that sound                         10.00
+Levels and tuner
+  ok   loop level 50 % = -6 dB                           -5.99
+  ok   dry level 50 % = -6 dB                            -6.02
+  ok   tuner, THRU                                     1856.40
+  ok   tuner MUTE                                         0.00
+  ok   D closes the tuner                                 0.00
+Everything together
+  ok   audio link without gaps                            0.00
+  ok   everything together: peak                      21052.00
+  ok   no hard clicks (largest step)                   2637.59
+  ok   all off: it falls silent                          12.93
+PASS: all 36 guitar scenarios.
+
+HALO 0.15.4 (29 December 2026): host tests including the new test_dl4 (480 hammered ONCE hits, 120 speed and reverse taps, overdub
+and undo from the press in four loop times, 198 combinations of one to three keys, 20,000 random moves), 35 guitar scenarios and random runs in the official simulator passed.
+From the key to the changed sound inside the looper: at most 1.5 ms (audio link 4.4 ms more; converters and Bluetooth not measured).
+A fourth independent review (of 0.15.1) found 7 faults in overlapping keys, lost Bluetooth and full queues and a click when Glitch ends;
+all that can be noticed in playing are fixed and have tests of their own. Largest jump when Glitch ends: 5115 before, 148 now.
+A fifth one (of 0.15.2) found three more in mixed taps and holds and at double speed, fixed as well: 112 mixtures of B and C, tap or hold,
+are now checked against what each key should do.
+A sixth one (of 0.15.3) found two cases at double speed and one with more than 60 commands within 1.5 ms: fixed.
+Left as it is: half speed tapped in the last 0.1 s of ONCE does not make those 0.1 s longer; the old 11K setting starts again at 10 s.
+OPEN: full target build and everything on the pedal.
+
+HALO 0.14.5 (29 December 2026): built without warnings, runs on one GP-5 with 57 % DSP load with everything on. Host tests, 36 guitar
+scenarios and random runs in the official simulator passed.
+OPEN: listening with a guitar, measured audio latency, tuner accuracy,
+saving while a loop plays, other pedals, long sessions.
+
+0.12.1 to 0.14.4 were never built for the pedal.
+An independent review of 0.14.1 reproduced 11 defects, a second one of 0.14.3 left 5 smaller points: 4 are fixed with tests of their own,
+the fifth (Repeat at 99 % settles below one 16-bit step) is now described in the README.
+Two faults 0.14.4 brought in (loop quality set right before a take, dive with a full queue) are fixed and tested as well. Tests, DSP and gestures also run clean
+with address and undefined-behaviour checks.
+
+Earlier reports
+HALO 0.12.0: host tests, 29 guitar scenarios (new: dive on D, in time after a dive, freeze in LOOP, chop) and the official simulator with --check passed.
+Full target build of 0.12.0: passed, no warnings. GP5_LARGE 120764 of 124928 bytes, DSP variables 9020 of 19968, DSP stack 1264 of 4096,
+control stack 2280 of 4096, image 163264 bytes (29 December 2026).
+On one GP-5 (29 December 2026): 0.12.0 runs, all functions respond as described, highest DSP load 51 %.
+Its user played it with a guitar (29 December 2026): works, the dive was liked, Shimmer is too strong, Stutter too slow. Some noise was heard; the cause is not known.
+KNOWN BUG: a Glitch left on with 2x C keeps buzzing after changing the mode while the screen says FX OFF. Go back to LOOP and tap C twice until it is off. Fixed in the next version.
+OPEN: tuner accuracy, measured audio latency, other pedals, long sessions.
+
+Earlier report (0.11.0):
+HALO 0.11.0: host tests, 25 guitar scenarios and the official simulator with --check passed.
+
+Full target build of 0.11.0: passed, no warnings. GP5_LARGE 119908 of 124928 bytes, DSP stack 1240 of 4096,
+control stack 2280 of 4096, image 159072 bytes (28 December 2026).
+On one GP-5 (28 December 2026): 0.11.0 runs, reported as working by its user. DSP load not measured, tuner accuracy not checked.
+
+Earlier report (0.10.1):
+Full target build of 0.10.1: passed, no warnings. GP5_LARGE 119908 of 124928 bytes, DSP stack 1240 of 4096,
+control-processor stack 2280 of 4096. DSP emulator and simulator passed.
+On one GP-5 (28 December 2026): 0.10.1 runs, half speed and reverse work from a Chocolate Plus.
+OPEN: tuner on the pedal, footswitch as mode switch on the pedal, DSP load, other pedals, long sessions.
+
+Earlier report:
+HALO 0.9.0. Host C, UBSan; DSP: 80 random setting sequences with address and undefined-behaviour checks; official
+OpenGP5 simulator with --check (SDK commit 138df79). Control half compiles with the Andes compiler without warnings.
+Work per audio block, all effects on (x86 instructions, rough guide): 0.7.0 54,959, 0.9.0 60,246.
+On a GP-5, 0.7.0: 47 % DSP load with Shimmer reverb and Tape delay (28 December 2026).
+Full target build of 0.9.0: passed, no warnings. GP5_LARGE 119908 of 124928 bytes, DSP stack 1240 of 4096,
+control-processor stack 2280 of 4096. DSP emulator and simulator passed.
+On one GP-5 (28 December 2026): 0.9.0 runs, Bluetooth with a Chocolate Plus works.
+OPEN: DSP load of 0.9.0 on the pedal, other pedals, long sessions.
+
+HALO 0.16.0 (29 December 2026), screen only: all 9 host test groups and 35 of 35 guitar scenarios pass. In the simulator the
+audio is bit-identical to 0.15.4 (22 s, chop, dive, freeze, glitch, once, tape stop) and identical in both views (49 s).
+24 random runs of about 60 s with memory checks, 12 in each view: no error. Control RAM: 323 bytes more than 0.15.4
+(estimate from the compiler output). Every fw_draw call still sends at most one strip of 2560 bytes.
+Full target build (30 December 2026): clean. app 150624 bytes, dsp 49992 bytes, image 200704 bytes. Control RAM free: 2428 bytes.
+DSP RAM: variables 19476 of 19968, GP5_LARGE 121932 of 124928 bytes. Control stack: worst case 2312 of 4096 bytes.
+On one GP-5 with a Chocolate Plus over Bluetooth: works, DSP load 52 %. C and D pressed at exactly the same moment do nothing,
+because the Chocolate keeps that pair for itself; one shortly after the other works.
+OPEN: other pedals, long sessions, tuner accuracy.
